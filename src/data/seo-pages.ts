@@ -1,7 +1,8 @@
 // SEO-Unterseiten, Welle 1 (MAX-7448). Zweige und URLs nach dem Bauauftrag, Abschnitt
 // "SEO-Unterseiten nach Suchbegriffen". Texte sind Entwurf: belegt sind nur Werte aus
 // catalog.ts. Die ausführlichen Texte (800 bis 2.000 Wörter) kommen aus Falks Sitemap v2;
-// bis dahin steht jede Seite auf noindex (indexable: false).
+// bis dahin stehen neue Seiten auf noindex. Seiten, die eine bisher indexierte Route oder
+// deren Redirect-Ziel ersetzen, bleiben indexierbar, damit bestehende Suchtreffer nicht wegfallen.
 import { bulkPrices, formatEur, formatFill, papers, sizes, strainNames, strainPrint, type Size } from "@/data/catalog";
 import type { Faq } from "@/data/faq";
 
@@ -96,7 +97,7 @@ export const seoPages: SeoPageData[] = [
           properties: [["Length", "109 mm"], ["Filter tip", "20 mm"], ["Pieces per box", "1,000"]],
         }
       : undefined,
-    indexable: false,
+    indexable: true,
   },
   {
     path: "cones/84mm",
@@ -117,7 +118,7 @@ export const seoPages: SeoPageData[] = [
     ],
     faqs: [{ question: "How many 84 mm cones are in a box?", answer: "900 cones per box." }, moqFaq, sampleFaq],
     related: [{ href: "/cones/109mm", label: "King Size, 109 mm" }, { href: "/compare/109mm-vs-84mm", label: "109 mm vs 84 mm" }, sampleLink],
-    indexable: false,
+    indexable: true,
   },
   {
     path: "cones/140mm",
@@ -260,7 +261,7 @@ export const seoPages: SeoPageData[] = [
     sections: [],
     faqs: [{ question: "How long does production take?", answer: "6 weeks from your approval of the proof." }, sampleFaq],
     related: [{ href: "/custom-cones", label: "Custom cones" }, proofLink, sampleLink],
-    indexable: false,
+    indexable: true,
   },
   {
     path: "compare/109mm-vs-84mm",
@@ -274,7 +275,7 @@ export const seoPages: SeoPageData[] = [
     sections: [],
     faqs: [sampleFaq],
     related: [{ href: "/cones/109mm", label: "King Size, 109 mm" }, { href: "/cones/84mm", label: "Small 1¼, 84 mm" }, sampleLink],
-    indexable: false,
+    indexable: true,
   },
   {
     path: "compare/white-vs-brown",
@@ -290,7 +291,7 @@ export const seoPages: SeoPageData[] = [
     sections: [],
     faqs: [sampleFaq],
     related: [{ href: "/cones/white", label: "White cones" }, { href: "/cones/natural-brown", label: "Natural brown cones" }, { href: "/cones/hemp", label: "Hemp cones" }],
-    indexable: false,
+    indexable: true,
   },
   {
     path: "markets/germany",
@@ -302,7 +303,7 @@ export const seoPages: SeoPageData[] = [
     sections: [],
     faqs: [moqFaq, sampleFaq],
     related: [{ href: "/bulk-cones", label: "Bulk cones" }, sampleLink],
-    indexable: false,
+    indexable: true,
   },
   {
     path: "markets/california",
@@ -314,7 +315,7 @@ export const seoPages: SeoPageData[] = [
     sections: [],
     faqs: [sampleFaq],
     related: [{ href: "/custom-cones", label: "Custom cones" }, sampleLink],
-    indexable: false,
+    indexable: true,
   },
 ];
 

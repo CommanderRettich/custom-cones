@@ -10,6 +10,9 @@ function readCookie(name: string): string | null {
   return match ? decodeURIComponent(match.split("=")[1] ?? "") : null;
 }
 
+// Hält die Bestätigung für diese Sitzung, auch wenn der Browser das Cookie verwirft
+let confirmedInMemory = 0;
+
 const listeners = new Set<() => void>();
 
 function subscribe(listener: () => void) {
@@ -22,7 +25,7 @@ function subscribe(listener: () => void) {
 /** Verlangtes Alter, solange keine gültige Bestätigung im Cookie steht, sonst 0. */
 function requiredAge(): 0 | 18 | 21 {
   const required = readCookie("cc_region") === "us" ? 21 : 18;
-  const confirmed = Number(readCookie(AGE_COOKIE) ?? "0");
+  const confirmed = Math.max(Number(readCookie(AGE_COOKIE) ?? "0"), confirmedInMemory);
   return confirmed >= required ? 0 : required;
 }
 
@@ -41,6 +44,7 @@ export function AgeGate() {
   if (minAge === 0) return null;
 
   function confirm() {
+    confirmedInMemory = minAge;
     document.cookie = `${AGE_COOKIE}=${minAge}; path=/; max-age=${MAX_AGE_DAYS * 86400}; samesite=lax`;
     for (const l of listeners) l();
   }
