@@ -24,7 +24,8 @@ function subscribe(listener: () => void) {
 
 /** Verlangtes Alter, solange keine gültige Bestätigung im Cookie steht, sonst 0. */
 function requiredAge(): 0 | 18 | 21 {
-  const required = readCookie("cc_region") === "us" ? 21 : 18;
+  // Der Proxy setzt cc_region bei jeder Anfrage; fehlt es (Cookies blockiert), gilt die strengere Grenze
+  const required = readCookie("cc_region") === "row" ? 18 : 21;
   const confirmed = Math.max(Number(readCookie(AGE_COOKIE) ?? "0"), confirmedInMemory);
   return confirmed >= required ? 0 : required;
 }
