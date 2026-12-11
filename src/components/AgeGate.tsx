@@ -7,7 +7,13 @@ const MAX_AGE_DAYS = 30;
 
 function readCookie(name: string): string | null {
   const match = document.cookie.split("; ").find((c) => c.startsWith(`${name}=`));
-  return match ? decodeURIComponent(match.split("=")[1] ?? "") : null;
+  if (!match) return null;
+  try {
+    return decodeURIComponent(match.split("=")[1] ?? "");
+  } catch {
+    // Kaputt kodiertes Cookie gilt als nicht gesetzt
+    return null;
+  }
 }
 
 // Hält die Bestätigung für diese Sitzung, auch wenn der Browser das Cookie verwirft

@@ -29,7 +29,12 @@ async function analyseLogo(file: File): Promise<Logo> {
   const url = URL.createObjectURL(file);
   const img = new Image();
   img.src = url;
-  await img.decode();
+  try {
+    await img.decode();
+  } catch (error) {
+    URL.revokeObjectURL(url);
+    throw error;
+  }
   // SVG ohne feste Maße liefert 0; dann gilt ein Seitenverhältnis von 2:1
   const w = img.naturalWidth || 300;
   const h = img.naturalHeight || 150;

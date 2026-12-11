@@ -28,6 +28,9 @@ const schema = z.object({
   strains: z.array(z.string().refine((v) => strainValues.has(v))).max(strainValues.size),
   // Honeypot: echte Besucher sehen das Feld nicht und lassen es leer
   website: z.string().max(0),
+}).refine((d) => d.papers.length + d.sizes.length + d.strains.length > 0, {
+  path: ["selection"],
+  message: "Please pick at least one paper, size or strain for your sample pack.",
 });
 
 export async function requestSamplePack(_prev: SampleFormState, formData: FormData): Promise<SampleFormState> {
@@ -44,10 +47,13 @@ export async function requestSamplePack(_prev: SampleFormState, formData: FormDa
 
   if (!parsed.success) {
     const errors: Partial<Record<FieldName, string>> = {};
+    let selectionError: string | undefined;
     for (const issue of parsed.error.issues) {
       const field = issue.path[0];
       if (field === "company" || field === "email" || field === "address" || field === "stage") {
         errors[field] ??= issue.message;
+      } else if (field === "selection") {
+        selectionError ??= issue.message;
       }
     }
     const values: Partial<Record<FieldName, string>> = {};
@@ -55,7 +61,10 @@ export async function requestSamplePack(_prev: SampleFormState, formData: FormDa
       const v = formData.get(key);
       if (typeof v === "string") values[key] = v.slice(0, 600);
     }
-    return { errors, message: "Please check the highlighted fields.", values };
+    // Leeres Musterpaket: die Meldung nennt, was fehlt, statt auf markierte Felder zu verweisen
+    const message =
+      selectionError && Object.keys(errors).length === 0 ? selectionError : selectionError ? `${selectionError} Please also check the highlighted fields.` : "Please check the highlighted fields.";
+    return { errors, message, values };
   }
 
   // Testmodus (MAX-7448): Die Anfrage wird nur geprüft, nicht verschickt. Mail an
