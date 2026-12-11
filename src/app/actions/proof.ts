@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { pantoneColors } from "@/data/pantone";
 import { sizes } from "@/data/catalog";
-import { proofPapers } from "@/data/proof";
+import { BRAND_NAME_MAX, proofPapers } from "@/data/proof";
 
 export type ProofField = "company" | "email" | "address";
 export type ProofFormState = {
@@ -21,7 +21,7 @@ const schema = z.object({
   company: z.string().trim().min(2, "Please enter your company name.").max(120),
   email: z.email("Please enter a valid email address.").max(200),
   address: z.string().trim().min(10, "Please enter the delivery address for your sample pack.").max(600),
-  brandName: z.string().trim().max(60),
+  brandName: z.string().trim().max(BRAND_NAME_MAX),
   paper: z.string().refine((v) => paperSlugs.has(v)),
   size: z.string().refine((v) => sizeSlugs.has(v)),
   colours: z.array(z.string().refine((v) => pantoneNames.has(v))).max(2),

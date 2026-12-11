@@ -4,7 +4,7 @@ import { useActionState, useEffect, useMemo, useState } from "react";
 import { sendProof, type ProofFormState } from "@/app/actions/proof";
 import { ConeDrawing } from "@/components/ConeDrawing";
 import { sizes } from "@/data/catalog";
-import { DEFAULT_TIP_MM, LOGO_TYPES, LOGO_WIDTH_MM, MAX_LOGO_BYTES, proofPapers, type ProofPaperSlug } from "@/data/proof";
+import { BRAND_NAME_MAX, DEFAULT_TIP_MM, fitLogo, LOGO_TYPES, MAX_LOGO_BYTES, proofPapers, type ProofPaperSlug } from "@/data/proof";
 import { dominantColors, nearestPantone, rgbToHex, type Rgb } from "@/lib/colors";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
@@ -53,7 +53,7 @@ export function ProofGenerator() {
   const size = sizes.find((s) => s.slug === sizeSlug) ?? sizes[0];
   const tipMm = size.tipMm ?? DEFAULT_TIP_MM;
   const paperColor = proofPapers.find((p) => p.slug === paper)?.color ?? "#FFFFFF";
-  const logoHeightMm = logo ? LOGO_WIDTH_MM * logo.ratio : 0;
+  const fit = logo ? fitLogo(logo.ratio) : null;
   const pantones = useMemo(() => (logo ? logo.colours.map((c) => ({ rgb: c, pantone: nearestPantone(c) })) : []), [logo]);
   const inkColor = pantones[0]?.pantone.hex ?? "#0F0F0F";
   const today = new Date().toLocaleDateString("en-GB");
@@ -84,7 +84,7 @@ export function ProofGenerator() {
     ["Size", `${size.name}, ${size.lengthMm} mm`],
     ["Filter tip", size.tipMm ? `${size.tipMm} mm` : `[${DEFAULT_TIP_MM} mm, to be confirmed]`],
     ["Paper", proofPapers.find((p) => p.slug === paper)?.label ?? paper],
-    ["Logo on filter", logo ? `${LOGO_WIDTH_MM.toFixed(1)} mm × ${logoHeightMm.toFixed(1)} mm` : "No logo yet"],
+    ["Logo on filter", fit ? `${fit.widthMm.toFixed(1)} mm × ${fit.heightMm.toFixed(1)} mm` : "No logo yet"],
     ["Brand name", brandName || "None"],
   ];
 
@@ -99,13 +99,14 @@ export function ProofGenerator() {
           {uploadError ? <p role="alert" className="mt-1 text-sm text-red-600">{uploadError}</p> : null}
           {logo ? (
             <p className="mt-2 text-sm">
-              On the filter: <strong>{LOGO_WIDTH_MM} mm wide</strong>, <strong>{logoHeightMm.toFixed(1)} mm high</strong>
+              On the filter: <strong>{fit?.widthMm.toFixed(1)} mm wide</strong>, <strong>{fit?.heightMm.toFixed(1)} mm high</strong>
+              {fit?.scaled ? " (scaled down so it fits the filter)" : null}
             </p>
           ) : null}
         </div>
         <div>
           <label htmlFor="brandName" className="block font-display font-bold">2. Brand name</label>
-          <input id="brandName" type="text" maxLength={60} value={brandName} onChange={(ev) => setBrandName(ev.target.value)}
+          <input id="brandName" type="text" maxLength={BRAND_NAME_MAX} value={brandName} onChange={(ev) => setBrandName(ev.target.value)}
             className="mt-2 w-full rounded-lg border border-ink/20 px-3 py-2.5" placeholder="Your brand" />
         </div>
         <fieldset>
@@ -141,7 +142,7 @@ export function ProofGenerator() {
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
           {variants.map((variant) => (
-            <FilterVariant key={variant} variant={variant} tipMm={tipMm} logoUrl={logo?.url ?? null} logoHeightMm={logoHeightMm} brandName={brandName} inkColor={inkColor} />
+            <FilterVariant key={variant} variant={variant} tipMm={tipMm} logoUrl={logo?.url ?? null} logoWidthMm={fit?.widthMm ?? 0} logoHeightMm={fit?.heightMm ?? 0} brandName={brandName} inkColor={inkColor} />
           ))}
         </div>
         <div className="grid gap-6 sm:grid-cols-2">
