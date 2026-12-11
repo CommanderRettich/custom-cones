@@ -105,7 +105,7 @@ export default function AboutPage() {
           </p>
           <div className="mt-6 flex justify-center gap-4">
             <Link href="/samples" className="rounded-lg bg-neutral-900 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-neutral-800">
-              Sample Pack — &euro;6.99
+              Free sample pack
             </Link>
             <Link href="/cones/109mm" className="rounded-lg border border-neutral-300 px-6 py-2.5 text-sm font-medium transition hover:bg-neutral-50">
               View Products

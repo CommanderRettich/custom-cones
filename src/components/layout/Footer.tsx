@@ -8,7 +8,7 @@ const footerLinks = [
     links: [
       { href: "/cones/109mm", label: "King Size 109 mm" },
       { href: "/cones/84mm", label: "Small 1¼ 84 mm" },
-      { href: "/cones/140mm", label: "Party 140 mm" },
+      { href: "/cones/140mm", label: "Party 140 mm and larger" },
       { href: "/cones/hemp", label: "Hemp cones" },
       { href: "/cones/natural-brown", label: "Natural brown cones" },
       { href: "/cones/white", label: "White cones" },
