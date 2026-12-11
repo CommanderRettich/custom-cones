@@ -56,7 +56,13 @@ export function ProofGenerator() {
   const tipMm = size.tipMm ?? DEFAULT_TIP_MM;
   const paperColor = proofPapers.find((p) => p.slug === paper)?.color ?? "#FFFFFF";
   const fit = logo ? fitLogo(logo.ratio) : null;
-  const pantones = useMemo(() => (logo ? logo.colours.map((c) => ({ rgb: c, pantone: nearestPantone(c) })) : []), [logo]);
+  // Zwei Logofarben können auf dieselbe Pantone-Farbe fallen: nur einmal führen (eindeutige Keys, max. 2 im Formular)
+  const pantones = useMemo(() => {
+    const seen = new Set<string>();
+    return (logo?.colours ?? [])
+      .map((c) => ({ rgb: c, pantone: nearestPantone(c) }))
+      .filter((p) => (seen.has(p.pantone.name) ? false : (seen.add(p.pantone.name), true)));
+  }, [logo]);
   const inkColor = pantones[0]?.pantone.hex ?? "#0F0F0F";
   const today = new Date().toLocaleDateString("en-GB");
 
