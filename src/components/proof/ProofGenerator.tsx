@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useMemo, useState } from "react";
+import { useActionState, useEffect, useMemo, useRef, useState } from "react";
 import { sendProof, type ProofFormState } from "@/app/actions/proof";
 import { ConeDrawing } from "@/components/ConeDrawing";
 import { sizes } from "@/data/catalog";
@@ -43,6 +43,8 @@ export function ProofGenerator() {
   const [paper, setPaper] = useState<ProofPaperSlug>("white");
   const [sizeSlug, setSizeSlug] = useState("king-size");
   const [state, formAction, pending] = useActionState(sendProof, initialState);
+  // Zählt Dateiauswahlen, damit eine ältere, langsamere Analyse kein neueres Logo überschreibt
+  const selection = useRef(0);
 
   useEffect(() => {
     return () => {
@@ -60,6 +62,7 @@ export function ProofGenerator() {
 
   async function onFile(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
+    const current = ++selection.current;
     setUploadError(null);
     if (!file) return;
     if (!(LOGO_TYPES as readonly string[]).includes(file.type)) {
@@ -71,9 +74,14 @@ export function ProofGenerator() {
       return;
     }
     try {
-      setLogo(await analyseLogo(file));
+      const result = await analyseLogo(file);
+      if (current !== selection.current) {
+        URL.revokeObjectURL(result.url);
+        return;
+      }
+      setLogo(result);
     } catch {
-      setUploadError("We could not read this file. Please try another one.");
+      if (current === selection.current) setUploadError("We could not read this file. Please try another one.");
     }
   }
 

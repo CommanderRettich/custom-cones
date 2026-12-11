@@ -3,6 +3,23 @@
 // Nahansicht des Filters, abgewickelt als Rechteck (Filterlänge × 16 mm), 1 Einheit = 1 mm.
 const FILTER_HEIGHT = 16;
 
+// Breite Glyphen (z. B. "WWWW") sprengen die Schätzung: nach dem Rendern messen und notfalls auf die Filterbreite stauchen
+function fitText(el: SVGTextElement | null, maxWidth: number) {
+  if (!el) return;
+  measure(el, maxWidth);
+  // Poppins kann nach dem ersten Rendern laden und die Breite ändern
+  void document.fonts.ready.then(() => measure(el, maxWidth));
+}
+
+function measure(el: SVGTextElement, maxWidth: number) {
+  el.removeAttribute("textLength");
+  el.removeAttribute("lengthAdjust");
+  if (el.getComputedTextLength() > maxWidth) {
+    el.setAttribute("textLength", String(maxWidth));
+    el.setAttribute("lengthAdjust", "spacingAndGlyphs");
+  }
+}
+
 export type Variant = "logo" | "name" | "logo-name";
 
 export function FilterVariant({
@@ -46,7 +63,7 @@ export function FilterVariant({
           <image href={logoUrl} x={cx - logoW / 2} y={logoY} width={logoW} height={logoH} preserveAspectRatio="xMidYMid meet" />
         ) : null}
         {showName ? (
-          <text x={cx} y={nameY} textAnchor="middle" fontSize={fontSize} fontWeight={700} fill={inkColor} fontFamily="var(--font-poppins), sans-serif">
+          <text ref={(el) => fitText(el, tipMm - 2)} x={cx} y={nameY} textAnchor="middle" fontSize={fontSize} fontWeight={700} fill={inkColor} fontFamily="var(--font-poppins), sans-serif">
             {brandName}
           </text>
         ) : null}
