@@ -6,7 +6,12 @@ import { papers, sizes, strainNames } from "@/data/catalog";
 import { stageOptions } from "@/data/sample";
 
 export type FieldName = "company" | "email" | "address" | "stage";
-export type SampleFormState = { errors?: Partial<Record<FieldName, string>>; message?: string };
+export type SampleFormState = {
+  errors?: Partial<Record<FieldName, string>>;
+  message?: string;
+  /** Eingaben zurück an das Formular, damit nach einem Fehler nichts neu getippt werden muss */
+  values?: Partial<Record<FieldName, string>>;
+};
 
 
 
@@ -47,7 +52,12 @@ export async function requestSamplePack(_prev: SampleFormState, formData: FormDa
         errors[field] ??= issue.message;
       }
     }
-    return { errors, message: "Please check the highlighted fields." };
+    const values: Partial<Record<FieldName, string>> = {};
+    for (const key of ["company", "email", "address", "stage"] as const) {
+      const v = formData.get(key);
+      if (typeof v === "string") values[key] = v.slice(0, 600);
+    }
+    return { errors, message: "Please check the highlighted fields.", values };
   }
 
   // Testmodus (MAX-7448): Die Anfrage wird nur geprüft, nicht verschickt. Mail an

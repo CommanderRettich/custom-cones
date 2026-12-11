@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const AGE_COOKIE = "cc_age_ok";
 const MAX_AGE_DAYS = 30;
@@ -30,6 +30,13 @@ export function AgeGate() {
   // Beim ersten Besuch zeigen; eine Bestätigung gilt 30 Tage
   const minAge = useSyncExternalStore(subscribe, requiredAge, () => 0);
   const [denied, setDenied] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  // showModal() hält den Fokus im Dialog und macht den Rest der Seite inert
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (minAge !== 0 && dialog && !dialog.open) dialog.showModal();
+  }, [minAge]);
 
   if (minAge === 0) return null;
 
@@ -39,13 +46,13 @@ export function AgeGate() {
   }
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
       aria-labelledby="age-gate-title"
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/95 p-4"
+      onCancel={(event) => event.preventDefault()}
+      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-transparent p-0 backdrop:bg-ink/95"
     >
-      <div className="w-full max-w-sm rounded-2xl bg-white p-8 text-center text-ink">
+      <div className="rounded-2xl bg-white p-8 text-center text-ink">
         <p className="font-display text-sm font-bold uppercase tracking-widest text-ink/60">Custom Cones</p>
         <h2 id="age-gate-title" className="mt-3 font-display text-2xl font-extrabold">
           Are you {minAge} or older?
@@ -76,6 +83,6 @@ export function AgeGate() {
           </div>
         )}
       </div>
-    </div>
+    </dialog>
   );
 }

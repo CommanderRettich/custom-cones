@@ -44,6 +44,7 @@ export function SampleForm() {
   const [state, formAction, pending] = useActionState(requestSamplePack, initialState);
   const selection = useSampleSelection();
   const e = state.errors ?? {};
+  const v = state.values ?? {};
 
   return (
     <form action={formAction} className="space-y-4" noValidate>
@@ -62,22 +63,22 @@ export function SampleForm() {
       </div>
 
       <Field id="company" label="Company" error={e.company}>
-        <input id="company" name="company" type="text" required autoComplete="organization"
+        <input id="company" name="company" type="text" required autoComplete="organization" defaultValue={v.company}
           aria-invalid={Boolean(e.company)} aria-describedby={e.company ? "company-error" : undefined}
           className={inputClass(Boolean(e.company))} />
       </Field>
       <Field id="email" label="Email" error={e.email}>
-        <input id="email" name="email" type="email" required autoComplete="email"
+        <input id="email" name="email" type="email" required autoComplete="email" defaultValue={v.email}
           aria-invalid={Boolean(e.email)} aria-describedby={e.email ? "email-error" : undefined}
           className={inputClass(Boolean(e.email))} />
       </Field>
       <Field id="address" label="Delivery address" error={e.address}>
-        <textarea id="address" name="address" rows={3} required autoComplete="street-address"
+        <textarea id="address" name="address" rows={3} required autoComplete="street-address" defaultValue={v.address}
           aria-invalid={Boolean(e.address)} aria-describedby={e.address ? "address-error" : undefined}
           className={inputClass(Boolean(e.address))} />
       </Field>
       <Field id="stage" label="New or already selling? Volume per month" error={e.stage}>
-        <select id="stage" name="stage" required defaultValue=""
+        <select key={v.stage ?? "empty"} id="stage" name="stage" required defaultValue={v.stage ?? ""}
           aria-invalid={Boolean(e.stage)} aria-describedby={e.stage ? "stage-error" : undefined}
           className={inputClass(Boolean(e.stage))}>
           <option value="" disabled>Please choose</option>
