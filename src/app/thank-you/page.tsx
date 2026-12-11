@@ -29,13 +29,16 @@ const copy = {
 
 type Kind = keyof typeof copy;
 
-export default async function ThankYouPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
-  const { type } = await searchParams;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export default async function ThankYouPage({ searchParams }: { searchParams: Promise<{ type?: string; ref?: string }> }) {
+  const { type, ref } = await searchParams;
+  const requestRef = typeof ref === "string" && UUID.test(ref) ? ref : null;
   const kind: Kind = type === "proof" || type === "configurator" ? type : "sample";
   const c = copy[kind];
   return (
     <section className="mx-auto max-w-2xl px-4 py-20 text-center sm:px-6">
-      <TrackOnMount event={c.event} />
+      <TrackOnMount event={c.event} requestRef={requestRef} />
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{c.title}</h1>
       <p className="mt-4 text-ink/70">{c.text}</p>
       {TEST_MODE ? (

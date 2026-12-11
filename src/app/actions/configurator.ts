@@ -60,5 +60,6 @@ export async function requestConfiguration(_prev: ConfigFormState, formData: For
   }
 
   // Testmodus (MAX-7448): Anfrage wird nur geprüft, nicht verschickt.
-  redirect("/thank-you?type=configurator");
+  // Eine Ref je Anfrage: die Danke-Seite zählt die Conversion nur einmal (kein Neuladen, kein Direktaufruf)
+  redirect(`/thank-you?type=configurator&ref=${crypto.randomUUID()}`);
 }
