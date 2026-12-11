@@ -140,7 +140,7 @@ export function ProofGenerator() {
         <div className="rounded-2xl border border-ink/10 bg-white p-4">
           <ConeDrawing lengthMm={size.lengthMm} tipMm={tipMm} paperColor={paperColor} title={`${size.name} in ${paper} paper`} className="h-24 w-full" />
         </div>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-3 print:grid-cols-1 print:justify-items-start">
           {variants.map((variant) => (
             <FilterVariant key={variant} variant={variant} tipMm={tipMm} logoUrl={logo?.url ?? null} logoWidthMm={fit?.widthMm ?? 0} logoHeightMm={fit?.heightMm ?? 0} brandName={brandName} inkColor={inkColor} />
           ))}
