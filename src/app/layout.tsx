@@ -1,27 +1,31 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { AgeGate } from "@/components/AgeGate";
 import { JsonLd, organizationSchema } from "@/components/seo/JsonLd";
+import { siteUrl } from "@/data/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const poppins = Poppins({
+  variable: "--font-poppins",
+  weight: ["700", "800"],
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Custom Cones — Pre-Rolled Cones from the Original Manufacturer since 1994",
-    template: "%s | Custom Cones — Since 1994",
+    default: "Bulk and custom pre-rolled cones from the inventors | Custom Cones",
+    template: "%s | Custom Cones",
   },
   description:
-    "Buy pre-rolled cones from the original manufacturer since 1994. Custom branding, bulk wholesale, fast EU shipping. Vandenberg Cones — Rotterdam, NL.",
+    "Bulk pre-rolled cones from the people who invented them. No MOQ on stock items, 2 to 5 days EU delivery, custom branding in 6 weeks. Free sample pack.",
 };
 
 export default function RootLayout({
@@ -30,17 +34,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${poppins.variable} ${inter.variable} h-full antialiased`}>
       <head>
         <JsonLd data={organizationSchema} />
       </head>
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col font-sans">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <AgeGate />
       </body>
     </html>
   );

@@ -1,52 +1,88 @@
 import Link from "next/link";
+import { ContactEmails } from "@/components/ContactEmails";
+import { company, crossLinks } from "@/data/site";
+
+const footerLinks = [
+  {
+    title: "Cones",
+    links: [
+      { href: "/cones/109mm", label: "King Size 109 mm" },
+      { href: "/cones/84mm", label: "Small 1¼ 84 mm" },
+      { href: "/cones/140mm", label: "Party 140 mm" },
+      { href: "/cones/hemp", label: "Hemp cones" },
+      { href: "/cones/natural-brown", label: "Natural brown cones" },
+      { href: "/cones/white", label: "White cones" },
+    ],
+  },
+  {
+    title: "Bulk & brand",
+    links: [
+      { href: "/bulk-cones", label: "Bulk cones" },
+      { href: "/bulk-cones/1000", label: "1,000 cones per box" },
+      { href: "/custom-cones", label: "Custom cones" },
+      { href: "/cones/strain-printed", label: "Strain printed cones" },
+      { href: "/cones/colored", label: "Coloured cones" },
+      { href: "/whitelabel", label: "White label cones" },
+      { href: "/proof-generator", label: "Proof generator" },
+      { href: "/configurator", label: "Configurator" },
+    ],
+  },
+  {
+    title: "Guides",
+    links: [
+      { href: "/compare/109mm-vs-84mm", label: "109 mm vs 84 mm" },
+      { href: "/compare/white-vs-brown", label: "White vs brown paper" },
+      { href: "/markets/germany", label: "Cones in Germany" },
+      { href: "/markets/california", label: "Cones in California" },
+      { href: "/samples", label: "Free sample pack" },
+      { href: "/about", label: "About us" },
+    ],
+  },
+];
 
 export function Footer() {
   return (
-    <footer className="border-t border-neutral-200 bg-neutral-50">
-      <div className="mx-auto max-w-7xl px-4 py-12">
-        <div className="grid gap-8 md:grid-cols-4">
+    <footer className="bg-ink text-white/70">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="font-bold">custom-cones.com</p>
-            <p className="mt-2 text-sm text-neutral-500">
-              The original pre-rolled cone since 1994. Crafted in Europe,
-              shipped worldwide.
+            <p className="font-display text-lg font-extrabold text-white">Custom Cones</p>
+            <p className="mt-3 text-sm">
+              Bulk and custom pre-rolled cones from the people who invented them.
             </p>
-            <p className="mt-2 text-xs text-neutral-400">
-              Developed by the inventors of the pre-rolled cone since 1994.
+            <p className="mt-4 text-sm">
+              <span className="block font-semibold text-white">Contact</span>
+              <ContactEmails />
             </p>
           </div>
-
-          <div>
-            <h4 className="mb-3 text-sm font-semibold">Products</h4>
-            <ul className="space-y-2 text-sm text-neutral-500">
-              <li><Link href="/cones/109mm" className="hover:text-neutral-900">109mm King Size</Link></li>
-              <li><Link href="/cones/84mm" className="hover:text-neutral-900">84mm Small 1&frac14;</Link></li>
-              <li><Link href="/cones/whitelabel" className="hover:text-neutral-900">Custom Branding</Link></li>
-              <li><Link href="/samples" className="hover:text-neutral-900">Sample Pack</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="mb-3 text-sm font-semibold">Resources</h4>
-            <ul className="space-y-2 text-sm text-neutral-500">
-              <li><Link href="/compare/109mm-vs-84mm" className="hover:text-neutral-900">109mm vs 84mm</Link></li>
-              <li><Link href="/compare/white-vs-brown-paper" className="hover:text-neutral-900">White vs Brown Paper</Link></li>
-              <li><Link href="/blog/size-guide" className="hover:text-neutral-900">Size Guide</Link></li>
-              <li><Link href="/about" className="hover:text-neutral-900">About Us</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="mb-3 text-sm font-semibold">Markets</h4>
-            <ul className="space-y-2 text-sm text-neutral-500">
-              <li><Link href="/markets/europe/germany" className="hover:text-neutral-900">Germany</Link></li>
-              <li><Link href="/markets/usa/california" className="hover:text-neutral-900">California</Link></li>
-            </ul>
-          </div>
+          {footerLinks.map((group) => (
+            <div key={group.title}>
+              <p className="font-display text-sm font-bold uppercase tracking-wider text-white">{group.title}</p>
+              <ul className="mt-3 space-y-2 text-sm">
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="hover:text-brand">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-
-        <div className="mt-8 border-t border-neutral-200 pt-6 text-center text-xs text-neutral-400">
-          <p>Vandenberg Special Products B.V. — Rotterdam, NL since 1994</p>
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            {company.legalName}, {company.city}, since {company.since}
+          </p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-1">
+            {crossLinks.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className="hover:text-brand" title={link.note}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

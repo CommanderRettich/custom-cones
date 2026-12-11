@@ -1,48 +1,37 @@
 import Link from "next/link";
 
 const navLinks = [
-  { href: "/cones/109mm", label: "109mm Cones" },
-  { href: "/cones/84mm", label: "84mm Cones" },
-  { href: "/cones/whitelabel", label: "Custom Branding" },
-  { href: "/configurator", label: "Configurator" },
-  { href: "/compare/109mm-vs-84mm", label: "Compare" },
-  { href: "/samples", label: "Samples" },
+  { href: "/#sizes", label: "Sizes" },
+  { href: "/#papers", label: "Papers & prints" },
+  { href: "/#prices", label: "Prices" },
+  { href: "/#your-brand", label: "Your brand" },
 ];
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-neutral-900 text-sm font-bold text-white">
-            CC
-          </div>
-          <div className="leading-tight">
-            <span className="text-lg font-bold">custom-cones</span>
-            <span className="block text-[10px] tracking-wider text-neutral-400">
-              BY VANDENBERG — SINCE 1994
-            </span>
-          </div>
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-ink text-white">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
+        <Link href="/" className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm text-ink">CC</span>
+          Custom Cones
         </Link>
-
-        <nav className="hidden items-center gap-5 md:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-neutral-600 transition hover:text-neutral-900"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
         <Link
-          href="/samples"
-          className="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-bold text-white transition hover:bg-neutral-800"
+          href="/#sample"
+          className="rounded-full bg-brand px-4 py-2 font-display text-sm font-bold text-ink hover:brightness-95 sm:order-last"
         >
-          Get Samples
+          Free sample pack
         </Link>
+        <nav aria-label="Main" className="w-full sm:w-auto">
+          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-white/80">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="hover:text-brand">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </header>
   );
