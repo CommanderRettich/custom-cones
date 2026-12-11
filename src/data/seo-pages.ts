@@ -46,7 +46,7 @@ function sizeSpec(slugs: string[]) {
   return { head: ["Specification", ...rows[0].slice(1)], rows: rows.slice(1) };
 }
 
-const kingBox = bulkPrices.find((r) => r.size.startsWith("King Size (109"));
+const kingBox = bulkPrices.find((r) => r.size === "King Size");
 
 const sampleLink = { href: "/samples", label: "Free sample pack" };
 const proofLink = { href: "/proof-generator", label: "Proof generator" };
@@ -127,7 +127,7 @@ export const seoPages: SeoPageData[] = [
     eyebrow: "Cones by length",
     h1: "Party cones, 140 mm and larger",
     intro: [
-      "Beyond King Size we make the Bomb at 120 mm, the Party at 140 mm, the Super Sized at 180 mm and the Giga at 280 mm, which holds 13.2 g.",
+      "Beyond King Size we make the Bomb at 122 mm, the Party at 140 mm, the Super Sized at 180 mm and the Giga at 280 mm, which holds 13.2 g.",
     ],
     drawSizes: ["bomb", "party", "super-sized", "giga"],
     spec: sizeSpec(["bomb", "party", "super-sized", "giga"]),
@@ -152,7 +152,7 @@ export const seoPages: SeoPageData[] = [
         drawSizes: ["small", "king-size", "party"],
         spec: {
           head: ["Size", "Per box", `Price per box (${p.name})`],
-          rows: bulkPrices.map((r) => [r.size, r.perBox, formatEur(r[p.slug as "original" | "natural" | "hemp"])]),
+          rows: bulkPrices.map((r) => [`${r.size} (${r.dims})`, r.perBox, formatEur(r[p.slug as "original" | "natural" | "hemp"])]),
         },
         sections: [],
         faqs: [
@@ -210,7 +210,7 @@ export const seoPages: SeoPageData[] = [
     intro: [
       "We have made pre-rolled cones in Rotterdam since 1994. Stock items ship without a minimum order, in 2 to 5 days across the EU. Partner prices for resellers and distributors on request.",
     ],
-    spec: { head: ["Size", "Per box", "Original", "Natural", "Hemp"], rows: bulkPrices.map((r) => [r.size, r.perBox, formatEur(r.original), formatEur(r.natural), formatEur(r.hemp)]) },
+    spec: { head: ["Size", "Per box", "Original", "Natural", "Hemp"], rows: bulkPrices.map((r) => [`${r.size} (${r.dims})`, r.perBox, formatEur(r.original), formatEur(r.natural), formatEur(r.hemp)]) },
     sections: [],
     faqs: [moqFaq, { question: "How fast do you deliver?", answer: "2 to 5 days within the EU for stock items." }, sampleFaq],
     related: [{ href: "/bulk-cones/1000", label: "1,000 cones per box" }, { href: "/custom-cones", label: "Custom cones" }, sampleLink],

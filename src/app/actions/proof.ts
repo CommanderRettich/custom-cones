@@ -3,8 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { pantoneColors } from "@/data/pantone";
-import { sizes } from "@/data/catalog";
-import { BRAND_NAME_MAX, proofPapers } from "@/data/proof";
+import { BRAND_NAME_MAX, proofPapers, proofSizeSlugs } from "@/data/proof";
 
 export type ProofField = "company" | "email" | "address";
 export type ProofFormState = {
@@ -14,7 +13,7 @@ export type ProofFormState = {
 };
 
 const pantoneNames = new Set(pantoneColors.map((p) => p.name));
-const sizeSlugs = new Set(sizes.map((s) => s.slug));
+const sizeSlugs = new Set<string>(proofSizeSlugs);
 const paperSlugs = new Set<string>(proofPapers.map((p) => p.slug));
 
 const schema = z.object({
@@ -64,5 +63,6 @@ export async function sendProof(_prev: ProofFormState, formData: FormData): Prom
 
   // Testmodus (MAX-7448): Auswahl und Kontakt werden nur geprüft. Die Übergabe an das CRM
   // samt Logo-Datei kommt erst, wenn CRM und Freigabe stehen. Das Logo bleibt bis dahin im Browser.
-  redirect("/thank-you?type=proof");
+  // Eine Ref je Anfrage: die Danke-Seite zählt die Conversion nur einmal (kein Neuladen, kein Direktaufruf)
+  redirect(`/thank-you?type=proof&ref=${crypto.randomUUID()}`);
 }

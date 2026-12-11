@@ -12,9 +12,9 @@ export const company = {
 export const contactEmails = ["sales@mountainhigh.nl", "falk@mountainhigh.nl"] as const;
 
 export const crossLinks = [
-  { href: "https://mycones.com", label: "mycones.com", note: "Retail packs for shops" },
-  { href: "https://cones.life", label: "cones.life", note: "Find a store" },
-  { href: "https://mountainhigh.club", label: "mountainhigh.club", note: "Partnerships" },
+  { href: "https://mycones.com", label: "MyCones shop", note: "Retail packs for shops" },
+  { href: "https://mountainhigh.club", label: "Distributors", note: "Partnerships" },
+  { href: "https://cones.life", label: "Cones.life", note: "Find a store" },
 ] as const;
 
 export const siteUrl = "https://custom-cones.com";

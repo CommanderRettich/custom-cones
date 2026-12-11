@@ -2,8 +2,8 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { papers, sizes, strainNames } from "@/data/catalog";
-import { stageOptions } from "@/data/sample";
+import { strains } from "@/data/catalog";
+import { samplePaperOptions, sampleSizeOptions, stageOptions } from "@/data/sample";
 
 export type FieldName = "company" | "email" | "address" | "stage";
 export type SampleFormState = {
@@ -13,11 +13,9 @@ export type SampleFormState = {
   values?: Partial<Record<FieldName, string>>;
 };
 
-
-
-const paperValues = new Set<string>([...papers.map((p) => p.slug), "strain-print"]);
-const sizeValues = new Set<string>(sizes.map((s) => s.slug));
-const strainValues = new Set<string>([...strainNames, "Stars in 8 colours"]);
+const paperValues = new Set<string>(samplePaperOptions.map((p) => p.value));
+const sizeValues = new Set<string>(sampleSizeOptions.map((s) => s.value));
+const strainValues = new Set<string>(strains.map((s) => s.name));
 const stageValues = new Set<string>(stageOptions.map((s) => s.value));
 
 const schema = z.object({
@@ -62,5 +60,6 @@ export async function requestSamplePack(_prev: SampleFormState, formData: FormDa
 
   // Testmodus (MAX-7448): Die Anfrage wird nur geprüft, nicht verschickt. Mail an
   // sales@ und falk@mountainhigh.nl sowie die CRM-Übergabe kommen erst nach Max' Freigabe.
-  redirect("/thank-you?type=sample");
+  // Eine Ref je Anfrage: die Danke-Seite zählt die Conversion nur einmal (kein Neuladen, kein Direktaufruf)
+  redirect(`/thank-you?type=sample&ref=${crypto.randomUUID()}`);
 }

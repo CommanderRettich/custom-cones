@@ -1,9 +1,12 @@
-// Papiere im Proof-Generator (White, Natural, Hemp laut Bauauftrag), Farben aus dem Katalog.
+// Papiere und Formate im Proof-Generator, Beschriftung und Farben aus Falks Board.
 export const proofPapers = [
-  { slug: "white", label: "White", color: "#FFFFFF" },
-  { slug: "natural", label: "Natural", color: "#C4A882" },
-  { slug: "hemp", label: "Hemp", color: "#B9B48A" },
+  { slug: "white", label: "Original white", color: "#F2F1EC" },
+  { slug: "natural", label: "Natural", color: "#C9B9A0" },
+  { slug: "hemp", label: "Hemp", color: "#D6D2BE" },
 ] as const;
+
+/** Slugs aus catalog.sizes, die der Proof-Generator anbietet */
+export const proofSizeSlugs = ["small", "king-size", "king-size-de-luxe", "party"] as const;
 
 export type ProofPaperSlug = (typeof proofPapers)[number]["slug"];
 

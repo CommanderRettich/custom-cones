@@ -5,6 +5,7 @@ import { PapersSection } from "@/components/home/PapersSection";
 import { PriceTable } from "@/components/home/PriceTable";
 import { BrandingSection } from "@/components/home/BrandingSection";
 import { RawQuote } from "@/components/home/RawQuote";
+import { TubesSection } from "@/components/home/TubesSection";
 import { SampleSection } from "@/components/sample/SampleSection";
 import { FaqSection } from "@/components/FaqSection";
 import { homeFaq } from "@/data/faq";
@@ -14,11 +15,12 @@ export default function Home() {
     <>
       <Hero />
       <CompareTable />
+      <RawQuote />
       <SizesSection />
       <PapersSection />
+      <TubesSection />
       <PriceTable />
       <BrandingSection />
-      <RawQuote />
       <SampleSection />
       <FaqSection faqs={homeFaq} />
     </>

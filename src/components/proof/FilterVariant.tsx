@@ -30,6 +30,7 @@ export function FilterVariant({
   logoHeightMm,
   brandName,
   inkColor,
+  details = [],
 }: {
   variant: Variant;
   tipMm: number;
@@ -38,6 +39,7 @@ export function FilterVariant({
   logoHeightMm: number;
   brandName: string;
   inkColor: string;
+  details?: string[];
 }) {
   const cx = tipMm / 2;
   const cy = FILTER_HEIGHT / 2;
@@ -54,9 +56,9 @@ export function FilterVariant({
   const top = cy - (logoH + gap + textH) / 2;
   const logoY = combined ? top : cy - logoH / 2;
   const nameY = combined ? top + logoH + gap + fontSize : cy + fontSize / 2;
-  const label = { logo: "Logo", name: "Name", "logo-name": "Logo + name" }[variant];
+  const label = { logo: "Logo on filter", name: "Name on filter", "logo-name": "Logo + name" }[variant];
   return (
-    <figure className="rounded-xl border border-ink/10 bg-white p-3">
+    <figure className="min-w-0">
       <svg viewBox={`-2 -2 ${tipMm + 4} ${FILTER_HEIGHT + 4}`} className="w-full print:w-(--true-w)" style={{ "--true-w": `${tipMm + 4}mm` } as React.CSSProperties} role="img" aria-label={`Filter tip, variant ${label}`}>
         <rect x={0} y={0} width={tipMm} height={FILTER_HEIGHT} fill="#FFFFFF" stroke="#0F0F0F" strokeWidth={0.2} />
         {showLogo ? (
@@ -68,14 +70,21 @@ export function FilterVariant({
           </text>
         ) : null}
         {!showLogo && !showName ? (
-          <text x={cx} y={cy + 1} textAnchor="middle" fontSize={2} fill="#999">
-            {variant === "name" ? "Enter your brand name" : "Upload your logo"}
+          <text ref={(el) => fitText(el, tipMm - 2)} x={cx} y={cy + 1} textAnchor="middle" fontSize={2} fill="#999">
+            {variant === "name" ? "Your brand name" : "Your logo"}
           </text>
         ) : null}
       </svg>
-      <figcaption className="mt-2 text-center text-sm font-semibold">
-        {label}
-        <span className="hidden font-normal print:inline">, printed at 1:1 scale</span>
+      <figcaption className="mt-2 text-xs leading-normal text-[#333]">
+        <span className="block font-bold">
+          {label}
+          <span className="hidden font-normal print:inline">, printed at 1:1 scale</span>
+        </span>
+        {details.map((d) => (
+          <span key={d} className="block">
+            {d}
+          </span>
+        ))}
       </figcaption>
     </figure>
   );

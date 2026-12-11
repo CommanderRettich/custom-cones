@@ -1,13 +1,8 @@
 "use client";
 
-import { papers, sizes } from "@/data/catalog";
+import { samplePaperOptions, sampleSizeOptions } from "@/data/sample";
 import { toggle, useSampleSelection } from "@/lib/sample-store";
 import { cn } from "@/lib/utils";
-
-const paperChips = [
-  ...papers.map((p) => ({ value: p.slug, label: p.name === "Bio Organic Hemp" ? "Hemp" : p.name, color: p.color })),
-  { value: "strain-print", label: "Strain-Print", color: "conic-gradient(#FFC20E, #0F0F0F, #FFB6C1, #87CEEB, #90EE90, #FFC20E)" },
-];
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -16,8 +11,8 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition",
-        active ? "border-ink bg-ink text-white" : "border-ink/20 bg-white hover:border-ink/50",
+        "flex items-center gap-2 rounded-full border-2 border-ink px-4 py-2 text-[15px] font-semibold transition",
+        active ? "bg-ink text-white" : "bg-transparent text-ink hover:bg-ink/10",
       )}
     >
       {children}
@@ -30,29 +25,26 @@ export function SampleChips() {
   return (
     <div className="space-y-6">
       <fieldset>
-        <legend className="font-display font-bold">Papers and colours</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {paperChips.map((p) => (
+        <legend className="mb-3 font-bold">Papers and colours</legend>
+        <div className="flex flex-wrap gap-2.5">
+          {samplePaperOptions.map((p) => (
             <Chip key={p.value} active={selection.papers.includes(p.value)} onClick={() => toggle("papers", p.value)}>
-              <span aria-hidden className="h-3.5 w-3.5 rounded-full border border-ink/20" style={{ background: p.color }} />
+              <span aria-hidden className="h-3.5 w-3.5 rounded-full border border-ink/30" style={{ backgroundColor: p.color }} />
               {p.label}
             </Chip>
           ))}
         </div>
       </fieldset>
       <fieldset>
-        <legend className="font-display font-bold">Sizes</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {sizes.map((s) => (
-            <Chip key={s.slug} active={selection.sizes.includes(s.slug)} onClick={() => toggle("sizes", s.slug)}>
-              {s.name}
+        <legend className="mb-3 font-bold">Sizes</legend>
+        <div className="flex flex-wrap gap-2.5">
+          {sampleSizeOptions.map((s) => (
+            <Chip key={s.value} active={selection.sizes.includes(s.value)} onClick={() => toggle("sizes", s.value)}>
+              {s.label}
             </Chip>
           ))}
         </div>
       </fieldset>
-      {selection.strains.length > 0 ? (
-        <p className="text-sm text-ink/70">Strain names: {selection.strains.join(", ")}</p>
-      ) : null}
     </div>
   );
 }

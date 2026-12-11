@@ -10,12 +10,14 @@ export const metadata: Metadata = {
 
 export default function ProofGeneratorPage() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <section className="mx-auto max-w-[1240px] px-6 pt-12 pb-[72px]">
       <div className="no-print">
-        <p className="font-display text-sm font-bold uppercase tracking-widest text-ink/60">Custom branding</p>
-        <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">See your logo on a cone.</h1>
-        <p className="mt-4 max-w-2xl text-ink/70">
-          Upload your logo, choose paper and size, and get a proof in three filter variants. Production takes 6 weeks from approval.
+        <h1 className="font-display text-[34px] leading-tight font-extrabold tracking-tight sm:text-[44px]">
+          See your logo on the cone in 30 seconds.
+        </h1>
+        <p className="mt-3 max-w-[720px] text-lg leading-relaxed text-muted">
+          Upload your logo. We place it on the filter, read your two main colours and match them to Pantone. Download your
+          proof as a PDF to approve it, and our designers take it from there.
         </p>
       </div>
       <div className="mt-10">

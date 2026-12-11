@@ -1,32 +1,36 @@
 const rows = [
-  { topic: "Who makes the cones", typical: "Bought in from third-party factories", ours: "Made by the inventors of the pre-rolled cone" },
-  { topic: "Minimum order on stock cones", typical: "Often several cartons", ours: "No MOQ, order a single box" },
-  { topic: "Samples", typical: "Paid samples, shipping extra", ours: "Free sample pack, shipping included" },
-  { topic: "Delivery in the EU", typical: "Often shipped from overseas", ours: "2 to 5 days" },
-  { topic: "Custom branding", typical: "Long email threads before a first proof", ours: "Online proof in minutes, production 6 weeks from approval" },
-  { topic: "Experience", typical: "A few years in the market", ours: "Since 1994" },
+  ["On the market", "A few years", "Since 1994, inventor of the pre-rolled cone"],
+  ["Who else they make for", "Not stated", "RAW®, Zig-Zag®, Smoking® and new brands"],
+  ["Prices", "Only on request", "List prices published per box"],
+  ["Minimum order", "\"Low\", not quantified", "None on stock bulk, from one box"],
+  ["Custom lead time", "Not stated", "6 weeks after proof approval"],
+  ["Sample pack", "Not offered", "Free, including shipping, sent in 2 business days"],
+  ["Testing", "Not documented", "Heavy metals, pesticides, microbiology"],
 ];
 
 export function CompareTable() {
   return (
-    <section id="compare" className="bg-white py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Why brands switch to us</h2>
-        <div className="mt-8 overflow-x-auto rounded-2xl border border-ink/10">
-          <table className="w-full min-w-[560px] text-left text-sm">
+    <section className="bg-white px-6 py-[88px]">
+      <div className="mx-auto max-w-[1000px]">
+        <h2 className="font-display text-[32px] font-extrabold leading-tight tracking-tight sm:text-[42px]">Why brands switch to us</h2>
+        <p className="mt-3 text-lg leading-relaxed text-muted">
+          Most custom cone suppliers make you send an inquiry before you learn anything. We put the facts on the page.
+        </p>
+        <div className="mt-8 overflow-x-auto">
+          <table className="t w-full min-w-[640px]">
             <thead>
-              <tr className="bg-ink/5">
-                <th scope="col" className="px-4 py-3 font-display">&nbsp;</th>
-                <th scope="col" className="px-4 py-3 font-display text-ink/60">Typical custom cone supplier</th>
-                <th scope="col" className="bg-brand px-4 py-3 font-display">Custom Cones</th>
+              <tr>
+                <th scope="col" className="w-[28%] bg-mist !text-sm"><span className="sr-only">Topic</span></th>
+                <th scope="col" className="w-[36%] bg-mist !text-sm">Typical custom cone supplier</th>
+                <th scope="col" className="w-[36%] bg-brand !text-sm text-ink">Custom Cones</th>
               </tr>
             </thead>
             <tbody>
-              {rows.map((r) => (
-                <tr key={r.topic} className="border-t border-ink/10">
-                  <th scope="row" className="px-4 py-3 font-semibold">{r.topic}</th>
-                  <td className="px-4 py-3 text-ink/60">{r.typical}</td>
-                  <td className="bg-brand/10 px-4 py-3 font-medium">{r.ours}</td>
+              {rows.map(([topic, them, us]) => (
+                <tr key={topic}>
+                  <th scope="row">{topic}</th>
+                  <td className="text-muted">{them}</td>
+                  <td className="bg-brand-soft font-semibold">{us}</td>
                 </tr>
               ))}
             </tbody>

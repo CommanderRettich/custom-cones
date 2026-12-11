@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ContactEmails } from "@/components/ContactEmails";
 import { company, crossLinks } from "@/data/site";
+import { Logo } from "./Logo";
 
 const footerLinks = [
   {
@@ -42,23 +43,33 @@ const footerLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-white/70">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <p className="font-display text-lg font-extrabold text-white">Custom Cones</p>
-            <p className="mt-3 text-sm">
-              Bulk and custom pre-rolled cones from the people who invented them.
+    <footer className="bg-ink px-6 py-12 text-[#bbb]">
+      <div className="mx-auto max-w-[1200px]">
+        <div className="flex flex-wrap items-start justify-between gap-8">
+          <div className="text-sm leading-relaxed">
+            <p className="text-white"><Logo /></p>
+            <p className="mt-2">
+              {company.legalName}, {company.city}, since {company.since}
             </p>
-            <p className="mt-4 text-sm">
-              <span className="block font-semibold text-white">Contact</span>
+            <p className="mt-1">
               <ContactEmails />
             </p>
           </div>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+            {crossLinks.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className="text-brand hover:underline" title={link.note}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-10 grid gap-8 border-t border-white/10 pt-8 sm:grid-cols-3">
           {footerLinks.map((group) => (
             <div key={group.title}>
-              <p className="font-display text-sm font-bold uppercase tracking-wider text-white">{group.title}</p>
-              <ul className="mt-3 space-y-2 text-sm">
+              <p className="font-display text-xs font-bold uppercase tracking-widest text-white">{group.title}</p>
+              <ul className="mt-3 space-y-1.5 text-sm">
                 {group.links.map((link) => (
                   <li key={link.href}>
                     <Link href={link.href} className="hover:text-brand">
@@ -69,20 +80,6 @@ export function Footer() {
               </ul>
             </div>
           ))}
-        </div>
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            {company.legalName}, {company.city}, since {company.since}
-          </p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-1">
-            {crossLinks.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} className="hover:text-brand" title={link.note}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </footer>

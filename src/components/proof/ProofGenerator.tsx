@@ -2,9 +2,18 @@
 
 import { useActionState, useEffect, useMemo, useRef, useState } from "react";
 import { sendProof, type ProofFormState } from "@/app/actions/proof";
-import { ConeDrawing } from "@/components/ConeDrawing";
+import { ContactEmails } from "@/components/ContactEmails";
 import { sizes } from "@/data/catalog";
-import { BRAND_NAME_MAX, DEFAULT_TIP_MM, fitLogo, LOGO_TYPES, MAX_LOGO_BYTES, proofPapers, type ProofPaperSlug } from "@/data/proof";
+import {
+  BRAND_NAME_MAX,
+  DEFAULT_TIP_MM,
+  fitLogo,
+  LOGO_TYPES,
+  MAX_LOGO_BYTES,
+  proofPapers,
+  proofSizeSlugs,
+  type ProofPaperSlug,
+} from "@/data/proof";
 import { dominantColors, nearestPantone, rgbToHex, type Rgb } from "@/lib/colors";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
@@ -14,6 +23,7 @@ type Logo = { url: string; name: string; ratio: number; colours: Rgb[] };
 
 const variants: Variant[] = ["logo", "name", "logo-name"];
 const initialState: ProofFormState = {};
+const proofSizes = proofSizeSlugs.map((slug) => sizes.find((s) => s.slug === slug)).filter((s) => s !== undefined);
 
 async function analyseLogo(file: File): Promise<Logo> {
   const url = URL.createObjectURL(file);
@@ -36,12 +46,30 @@ async function analyseLogo(file: File): Promise<Logo> {
   return { url, name: file.name, ratio: h / w, colours };
 }
 
+function Pill({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={cn(
+        "rounded-full border-2 border-ink px-4 py-2 text-sm font-semibold",
+        active ? "bg-ink text-white" : "bg-white text-ink hover:bg-ink/5",
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
+const stepTitle = "mb-2.5 block text-[15px] font-bold";
+
 export function ProofGenerator() {
   const [logo, setLogo] = useState<Logo | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [brandName, setBrandName] = useState("");
-  const [paper, setPaper] = useState<ProofPaperSlug>("white");
-  const [sizeSlug, setSizeSlug] = useState("king-size");
+  const [paper, setPaper] = useState<ProofPaperSlug>("natural");
+  const [sizeSlug, setSizeSlug] = useState<string>("king-size");
   const [state, formAction, pending] = useActionState(sendProof, initialState);
   // Zählt Dateiauswahlen, damit eine ältere, langsamere Analyse kein neueres Logo überschreibt
   const selection = useRef(0);
@@ -52,9 +80,9 @@ export function ProofGenerator() {
     };
   }, [logo]);
 
-  const size = sizes.find((s) => s.slug === sizeSlug) ?? sizes[0];
+  const size = proofSizes.find((s) => s.slug === sizeSlug) ?? proofSizes[0];
   const tipMm = size.tipMm ?? DEFAULT_TIP_MM;
-  const paperColor = proofPapers.find((p) => p.slug === paper)?.color ?? "#FFFFFF";
+  const paperInfo = proofPapers.find((p) => p.slug === paper) ?? proofPapers[0];
   const fit = logo ? fitLogo(logo.ratio) : null;
   // Zwei Logofarben können auf dieselbe Pantone-Farbe fallen: nur einmal führen (eindeutige Keys, max. 2 im Formular)
   const pantones = useMemo(() => {
@@ -64,7 +92,7 @@ export function ProofGenerator() {
       .filter((p) => (seen.has(p.pantone.name) ? false : (seen.add(p.pantone.name), true)));
   }, [logo]);
   const inkColor = pantones[0]?.pantone.hex ?? "#0F0F0F";
-  const today = new Date().toLocaleDateString("en-GB");
+  const brandShow = brandName.trim().toUpperCase() || "YOUR BRAND";
 
   async function onFile(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -93,154 +121,230 @@ export function ProofGenerator() {
 
   const e = state.errors ?? {};
   const v = state.values ?? {};
-
-  const spec: [string, string][] = [
-    ["Size", `${size.name}, ${size.lengthMm} mm`],
-    ["Filter tip", size.tipMm ? `${size.tipMm} mm` : `[${DEFAULT_TIP_MM} mm, to be confirmed]`],
-    ["Paper", proofPapers.find((p) => p.slug === paper)?.label ?? paper],
-    ["Logo on filter", fit ? `${fit.widthMm.toFixed(1)} mm × ${fit.heightMm.toFixed(1)} mm` : "No logo yet"],
-    ["Brand name", brandName || "None"],
-  ];
+  const logoDims = fit ? `Size logo: ${fit.widthMm.toFixed(1)} x ${fit.heightMm.toFixed(1)} mm` : "Size logo: upload to measure";
+  const variantDetails: Record<Variant, string[]> = {
+    logo: [`Print on filter ${tipMm} mm`, logoDims],
+    name: [`Print on filter ${tipMm} mm`, `Text fitted to ${tipMm - 2} mm`],
+    "logo-name": [`Print on filter ${tipMm} mm`, "Logo and text as one block"],
+  };
+  const printColours = pantones.length ? pantones.map((p) => `Pantone ${p.pantone.name}`).join(" + ") : "read from your logo";
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[22rem_1fr]">
-      <div className="no-print space-y-6">
+    <div className="flex flex-wrap items-start gap-8">
+      <div className="no-print flex min-w-0 flex-[1_1_340px] flex-col gap-7">
         <div>
-          <label htmlFor="logo" className="block font-display font-bold">1. Upload your logo</label>
-          <input id="logo" type="file" accept=".png,.jpg,.jpeg,.svg,image/png,image/jpeg,image/svg+xml" onChange={onFile}
-            className="mt-2 block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:font-semibold file:text-white" />
-          <p className="mt-1 text-xs text-ink/60">PNG, JPG or SVG, up to 5 MB. Your logo stays in your browser.</p>
-          {uploadError ? <p role="alert" className="mt-1 text-sm text-red-600">{uploadError}</p> : null}
-          {logo ? (
-            <p className="mt-2 text-sm">
-              On the filter: <strong>{fit?.widthMm.toFixed(1)} mm wide</strong>, <strong>{fit?.heightMm.toFixed(1)} mm high</strong>
-              {fit?.scaled ? " (scaled down so it fits the filter)" : null}
+          <span className={stepTitle}>1. Your logo</span>
+          <label
+            htmlFor="logo"
+            className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-[18px] border-2 border-dashed border-[#bbb] bg-[#fafafa] px-5 py-7 text-center hover:border-ink focus-within:border-ink focus-within:ring-2 focus-within:ring-brand"
+          >
+            {logo ? (
+              <span className="flex h-16 items-center">
+                <svg viewBox="0 0 100 100" className="h-16 w-16" aria-hidden>
+                  <image href={logo.url} width={100} height={100} preserveAspectRatio="xMidYMid meet" />
+                </svg>
+              </span>
+            ) : null}
+            <span className="font-bold">{logo ? logo.name : "Upload PNG, JPG or SVG"}</span>
+            <span className="text-sm text-muted">{logo ? "Click to choose another file" : "Transparent background works best"}</span>
+            <input
+              id="logo"
+              type="file"
+              accept=".png,.jpg,.jpeg,.svg,image/png,image/jpeg,image/svg+xml"
+              onChange={onFile}
+              className="sr-only"
+            />
+          </label>
+          <p className="mt-1.5 text-xs text-muted">Up to 5 MB. Your logo stays in your browser until you send the request.</p>
+          {uploadError ? (
+            <p role="alert" className="mt-1 text-sm text-red-600">
+              {uploadError}
             </p>
           ) : null}
+          {fit?.scaled ? <p className="mt-1 text-sm">Scaled down so it fits the filter.</p> : null}
         </div>
         <div>
-          <label htmlFor="brandName" className="block font-display font-bold">2. Brand name</label>
-          <input id="brandName" type="text" maxLength={BRAND_NAME_MAX} value={brandName} onChange={(ev) => setBrandName(ev.target.value)}
-            className="mt-2 w-full rounded-lg border border-ink/20 px-3 py-2.5" placeholder="Your brand" />
+          <label htmlFor="brandName" className={stepTitle}>
+            2. Brand name on the filter
+          </label>
+          <input
+            id="brandName"
+            type="text"
+            maxLength={BRAND_NAME_MAX}
+            value={brandName}
+            onChange={(ev) => setBrandName(ev.target.value)}
+            placeholder="YOUR BRAND"
+            className="w-full rounded-[10px] border border-[#ccc] p-3.5 outline-none focus:border-ink focus:ring-2 focus:ring-brand"
+          />
         </div>
         <fieldset>
-          <legend className="font-display font-bold">3. Paper</legend>
-          <div className="mt-2 flex flex-wrap gap-2">
+          <legend className={stepTitle}>3. Paper</legend>
+          <div className="flex flex-wrap gap-2">
             {proofPapers.map((p) => (
-              <button key={p.slug} type="button" aria-pressed={paper === p.slug} onClick={() => setPaper(p.slug)}
-                className={cn("flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium",
-                  paper === p.slug ? "border-ink bg-ink text-white" : "border-ink/20 hover:border-ink/50")}>
-                <span aria-hidden className="h-3.5 w-3.5 rounded-full border border-ink/20" style={{ backgroundColor: p.color }} />
+              <Pill key={p.slug} active={paper === p.slug} onClick={() => setPaper(p.slug)}>
                 {p.label}
-              </button>
+              </Pill>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend className={stepTitle}>4. Size</legend>
+          <div className="flex flex-wrap gap-2">
+            {proofSizes.map((s) => (
+              <Pill key={s.slug} active={sizeSlug === s.slug} onClick={() => setSizeSlug(s.slug)}>
+                {s.name} {s.lengthMm} × {s.tipMm ?? DEFAULT_TIP_MM}
+              </Pill>
             ))}
           </div>
         </fieldset>
         <div>
-          <label htmlFor="size" className="block font-display font-bold">4. Size</label>
-          <select id="size" value={sizeSlug} onChange={(ev) => setSizeSlug(ev.target.value)} className="mt-2 w-full rounded-lg border border-ink/20 px-3 py-2.5">
-            {sizes.map((s) => (
-              <option key={s.slug} value={s.slug}>{s.name}, {s.lengthMm} mm</option>
-            ))}
-          </select>
+          <span className={stepTitle}>5. Your print colours</span>
+          {pantones.length === 0 ? (
+            <p className="text-sm text-muted">Upload your logo to read your two main colours.</p>
+          ) : (
+            <ul className="flex flex-wrap gap-3">
+              {pantones.map(({ rgb, pantone }) => (
+                <li key={pantone.name} className="flex items-center gap-2.5 rounded-[14px] border border-[#e5e5e5] py-2.5 pr-3.5 pl-2.5">
+                  <span aria-hidden className="h-10 w-10 rounded-[10px] border border-[#ddd]" style={{ backgroundColor: pantone.hex }} />
+                  <span>
+                    <span className="block text-sm font-bold">Pantone {pantone.name}</span>
+                    <span className="block text-xs text-muted">{rgbToHex(rgb)}, read from logo</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="mt-2 text-[13px] text-muted">
+            {pantones.length
+              ? "Matched to the nearest Pantone. Our designers confirm the exact colours before print."
+              : "We match them to Pantone. Our designers confirm the exact colours before print."}
+          </p>
         </div>
       </div>
 
-      <div id="proof-sheet" className="space-y-8">
-        <div className="hidden print:block">
-          <p className="font-display text-2xl font-extrabold">Custom Cones, print proof</p>
-          <p className="text-sm">Date: {today}</p>
-        </div>
-        <div className="rounded-2xl border border-ink/10 bg-white p-4">
-          <ConeDrawing lengthMm={size.lengthMm} tipMm={tipMm} paperColor={paperColor} title={`${size.name} in ${paper} paper`} className="h-24 w-full" />
-        </div>
-        <div className="grid gap-4 sm:grid-cols-3 print:grid-cols-1 print:justify-items-start">
-          {variants.map((variant) => (
-            <FilterVariant key={variant} variant={variant} tipMm={tipMm} logoUrl={logo?.url ?? null} logoWidthMm={fit?.widthMm ?? 0} logoHeightMm={fit?.heightMm ?? 0} brandName={brandName} inkColor={inkColor} />
-          ))}
-        </div>
-        <div className="grid gap-6 sm:grid-cols-2">
-          <div>
-            <h2 className="text-lg font-extrabold">Specification</h2>
-            <table className="mt-2 w-full text-sm">
-              <tbody>
-                {spec.map(([k, val]) => (
-                  <tr key={k} className="border-b border-ink/10">
-                    <th scope="row" className="py-2 pr-3 text-left font-semibold">{k}</th>
-                    <td className="py-2">{val}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div>
-            <h2 className="text-lg font-extrabold">Print colours</h2>
-            {pantones.length === 0 ? (
-              <p className="mt-2 text-sm text-ink/60">Upload a logo to see the closest Pantone colours.</p>
-            ) : (
-              <ul className="mt-2 space-y-2 text-sm">
-                {pantones.map(({ rgb, pantone }) => (
-                  <li key={pantone.name} className="flex items-center gap-3">
-                    <span aria-hidden className="h-6 w-6 rounded border border-ink/20" style={{ backgroundColor: rgbToHex(rgb) }} />
-                    <span aria-hidden className="h-6 w-6 rounded border border-ink/20" style={{ backgroundColor: pantone.hex }} />
-                    <span>
-                      Logo {rgbToHex(rgb)} → closest <strong>Pantone {pantone.name}</strong>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <p className="mt-3 text-xs text-ink/60">
-              Pantone matches are an approximation. Our designers confirm the exact colours before printing.
+      <div className="min-w-0 flex-[999_1_640px]">
+        <div id="proof-sheet" className="rounded-3xl border border-[#ddd] bg-white p-5 sm:p-7">
+          <div className="mb-6 hidden flex-wrap items-start justify-between gap-5 print:flex">
+            <p className="rounded-b-2xl bg-[#111] px-[18px] py-3.5 font-display text-xl leading-none font-extrabold text-brand">
+              THE ORIGINAL
+              <br />
+              CONES®
             </p>
+            <div className="flex-[1_1_320px] border border-[#111] px-[18px] py-3.5 text-sm leading-[2.1]">
+              <p className="font-bold">Approval</p>
+              <p>Name: ..............................................</p>
+              <p className="flex flex-wrap gap-6">
+                <span>Date: ........................</span>
+                <span>Signature: ........................</span>
+              </p>
+            </div>
           </div>
-        </div>
-
-        <div className="hidden break-inside-avoid border-t-2 border-ink pt-6 print:block">
-          <p className="font-display text-lg font-extrabold">Approval</p>
-          <div className="mt-6 grid grid-cols-3 gap-6 text-sm">
-            {["Name", "Date", "Signature"].map((label) => (
-              <div key={label}>
-                <div className="h-10 border-b border-ink" />
-                <p className="mt-1">{label}</p>
-              </div>
+          <div className="mb-6 grid gap-4 sm:grid-cols-3 print:grid-cols-1 print:justify-items-start">
+            {variants.map((variant) => (
+              <FilterVariant
+                key={variant}
+                variant={variant}
+                tipMm={tipMm}
+                logoUrl={logo?.url ?? null}
+                logoWidthMm={fit?.widthMm ?? 0}
+                logoHeightMm={fit?.heightMm ?? 0}
+                brandName={brandName.trim() ? brandShow : ""}
+                inkColor={inkColor}
+                details={variantDetails[variant]}
+              />
             ))}
           </div>
+          <div className="flex flex-wrap items-end justify-between gap-6 border-t border-[#eee] pt-[18px]">
+            <div className="text-sm leading-relaxed">
+              <p className="font-bold">000-0000 {brandShow}</p>
+              <p>
+                {size.name} {size.lengthMm} x {tipMm} mm
+              </p>
+              <p>{paperInfo.label.replace("Original white", "White")} paper, with watermark</p>
+              <p className="mt-2">Print on filter. Print colours: {printColours}</p>
+            </div>
+            <div className="flex gap-2" aria-hidden>
+              {pantones.map(({ pantone }) => (
+                <span key={pantone.name} className="block h-14 w-14 rounded-xl border border-[#ddd]" style={{ backgroundColor: pantone.hex }} />
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div className="no-print flex flex-wrap gap-3">
-          <button type="button" onClick={() => { track("proof_download"); window.print(); }}
-            className="rounded-full border border-ink px-6 py-3 font-display font-bold hover:bg-ink/5">
-            Download proof as PDF
-          </button>
-        </div>
-
-        <form action={formAction} className="no-print space-y-4 rounded-2xl bg-neutral-50 p-6" noValidate>
-          <h2 className="text-xl font-extrabold">Send to our designers</h2>
-          <p className="text-sm text-ink/70">We check your proof and send your free sample pack with it.</p>
+        <form action={formAction} className="no-print mt-7" noValidate>
           <input type="hidden" name="brandName" value={brandName} />
           <input type="hidden" name="paper" value={paper} />
           <input type="hidden" name="size" value={sizeSlug} />
           <input type="hidden" name="logoName" value={logo?.name ?? ""} />
-          {pantones.map(({ pantone }) => <input key={pantone.name} type="hidden" name="colours" value={pantone.name} />)}
-          <div aria-hidden className="hidden"><input name="website" tabIndex={-1} autoComplete="off" defaultValue="" /></div>
-          {([
-            ["company", "Company", "text", "organization"],
-            ["email", "Email", "email", "email"],
-            ["address", "Delivery address for the sample pack", "text", "street-address"],
-          ] as const).map(([name, label, type, auto]) => (
-            <div key={name}>
-              <label htmlFor={`proof-${name}`} className="block text-sm font-semibold">{label} <span aria-hidden className="text-red-600">*</span></label>
-              <input id={`proof-${name}`} name={name} type={type} required autoComplete={auto} defaultValue={v[name]}
-                aria-invalid={Boolean(e[name])} aria-describedby={e[name] ? `proof-${name}-error` : undefined}
-                className={cn("mt-1 w-full rounded-lg border bg-white px-3 py-2.5", e[name] ? "border-red-500" : "border-ink/20")} />
-              {e[name] ? <p id={`proof-${name}-error`} className="mt-1 text-sm text-red-600">{e[name]}</p> : null}
-            </div>
+          {pantones.map(({ pantone }) => (
+            <input key={pantone.name} type="hidden" name="colours" value={pantone.name} />
           ))}
-          {state.message ? <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{state.message}</p> : null}
-          <button type="submit" disabled={pending} className="rounded-full bg-brand px-6 py-3 font-display font-bold text-ink hover:brightness-95 disabled:opacity-60">
-            {pending ? "Sending…" : "Send to our designers"}
-          </button>
+          <div aria-hidden className="hidden">
+            <input name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+          </div>
+          <p className="mb-3 text-sm text-muted">Where should our designers send the proof and your free sample pack?</p>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {(
+              [
+                ["company", "Company", "text", "organization", "Your brand or shop"],
+                ["email", "Email", "email", "email", "you@company.com"],
+                ["address", "Delivery address", "text", "street-address", "Street, postcode, city, country"],
+              ] as const
+            ).map(([name, label, type, auto, placeholder]) => (
+              <div key={name}>
+                <label htmlFor={`proof-${name}`} className="block text-sm font-semibold">
+                  {label} <span aria-hidden className="text-red-600">*</span>
+                </label>
+                <input
+                  id={`proof-${name}`}
+                  name={name}
+                  type={type}
+                  required
+                  autoComplete={auto}
+                  placeholder={placeholder}
+                  defaultValue={v[name]}
+                  aria-invalid={Boolean(e[name])}
+                  aria-describedby={e[name] ? `proof-${name}-error` : undefined}
+                  className={cn(
+                    "mt-1 w-full rounded-[10px] border bg-white px-3.5 py-3 outline-none focus:border-ink focus:ring-2 focus:ring-brand",
+                    e[name] ? "border-red-500" : "border-[#ccc]",
+                  )}
+                />
+                {e[name] ? (
+                  <p id={`proof-${name}-error`} className="mt-1 text-sm text-red-600">
+                    {e[name]}
+                  </p>
+                ) : null}
+              </div>
+            ))}
+          </div>
+          {state.message ? (
+            <p role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+              {state.message}
+            </p>
+          ) : null}
+          <div className="mt-6 flex flex-wrap justify-end gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                track("proof_download");
+                window.print();
+              }}
+              className="rounded-full border-[1.5px] border-ink bg-white px-6 py-4 font-bold hover:bg-ink/5"
+            >
+              Download proof as PDF
+            </button>
+            <span className="self-center text-sm text-muted">
+              Free and without obligation. <ContactEmails />
+            </span>
+            <button
+              type="submit"
+              disabled={pending}
+              className="rounded-full bg-brand px-[26px] py-[17px] font-bold text-ink hover:brightness-95 disabled:opacity-60"
+            >
+              {pending ? "Sending…" : "Send free request"}
+            </button>
+          </div>
         </form>
       </div>
     </div>

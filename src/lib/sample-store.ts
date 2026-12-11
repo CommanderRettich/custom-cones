@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { defaultSamplePapers, defaultSampleSizes } from "@/data/sample";
 
 // Gemeinsame Auswahl für das Musterpaket: die Strain-Chips im Papier-Abschnitt und das
 // Formular unten lesen und schreiben denselben Stand.
@@ -10,8 +11,9 @@ export type SampleSelection = {
   strains: string[];
 };
 
-const empty: SampleSelection = { papers: [], sizes: [], strains: [] };
-let state: SampleSelection = empty;
+// Startauswahl wie in Falks Board: drei Grundpapiere, King Size und Small 1¼
+const initial: SampleSelection = { papers: defaultSamplePapers, sizes: defaultSampleSizes, strains: [] };
+let state: SampleSelection = initial;
 const listeners = new Set<() => void>();
 
 function emit() {
@@ -33,5 +35,5 @@ function subscribe(listener: () => void) {
 }
 
 export function useSampleSelection(): SampleSelection {
-  return useSyncExternalStore(subscribe, () => state, () => empty);
+  return useSyncExternalStore(subscribe, () => state, () => initial);
 }

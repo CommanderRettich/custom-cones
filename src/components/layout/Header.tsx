@@ -1,28 +1,23 @@
 import Link from "next/link";
+import { Logo } from "./Logo";
 
 const navLinks = [
   { href: "/#sizes", label: "Sizes" },
   { href: "/#papers", label: "Papers & prints" },
-  { href: "/#prices", label: "Prices" },
-  { href: "/#your-brand", label: "Your brand" },
+  { href: "/#tubes", label: "Tubes" },
+  { href: "/#pricing", label: "Prices" },
+  { href: "/#custom", label: "Your brand" },
 ];
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-ink text-white">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm text-ink">CC</span>
-          Custom Cones
+    <header className="sticky top-0 z-50 bg-ink text-white">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-4">
+        <Link href="/" aria-label="Custom Cones, home">
+          <Logo sub="by The Original Cones®" />
         </Link>
-        <Link
-          href="/#sample"
-          className="rounded-full bg-brand px-4 py-2 font-display text-sm font-bold text-ink hover:brightness-95 sm:order-last"
-        >
-          Free sample pack
-        </Link>
-        <nav aria-label="Main" className="w-full sm:w-auto">
-          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-white/80">
+        <nav aria-label="Main" className="order-last w-full lg:order-none lg:w-auto">
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-1 text-[15px] text-[#ddd]">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="hover:text-brand">
@@ -32,6 +27,9 @@ export function Header() {
             ))}
           </ul>
         </nav>
+        <Link href="/#sample" className="rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-ink hover:brightness-95">
+          Free sample pack
+        </Link>
       </div>
     </header>
   );
