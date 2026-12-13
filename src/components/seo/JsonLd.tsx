@@ -1,3 +1,5 @@
+import { legal } from "@/content/legal";
+
 interface JsonLdProps {
   data: Record<string, unknown>;
 }
@@ -38,8 +40,7 @@ export function productSchema({
     description,
     brand: {
       "@type": "Brand",
-      name: "Vandenberg Cones",
-      foundingDate: "1994",
+      name: "custom-cones.com",
     },
     ...(sku ? { sku, mpn: sku } : {}),
     category,
@@ -103,17 +104,15 @@ export function breadcrumbSchema(
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "custom-cones.com, Vandenberg Cones",
+  name: "custom-cones.com",
+  legalName: legal.name,
   url: "https://custom-cones.com",
-  foundingDate: "1994",
-  founder: {
-    "@type": "Organization",
-    name: "Vandenberg Special Products B.V.",
-  },
   address: {
     "@type": "PostalAddress",
-    addressCountry: "NL",
-    addressLocality: "Rotterdam",
+    streetAddress: legal.street,
+    postalCode: legal.postalCode,
+    addressLocality: legal.city,
+    addressCountry: "DE",
   },
   description:
     "Original manufacturer of pre-rolled cones since 1994. Wholesale supplier for cannabis brands, dispensaries and producers across Europe and worldwide.",

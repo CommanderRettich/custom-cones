@@ -2,8 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Vandenberg Cones — The Inventors of the Pre-Rolled Cone Since 1994",
-  description: "The story of Vandenberg Special Products B.V. — the company that invented the pre-rolled cone in 1994 in Rotterdam, Netherlands. 30+ years of European manufacturing excellence.",
+  title: "About Our Cones — The Inventors of the Pre-Rolled Cone Since 1994",
+  description: "The story of our manufacturing partner, the company that invented the pre-rolled cone in 1994 in Rotterdam, Netherlands. 30+ years of European manufacturing excellence.",
 };
 
 export default function AboutPage() {
@@ -19,7 +19,7 @@ export default function AboutPage() {
             The Inventors of the Pre-Rolled Cone
           </h1>
           <p className="mt-6 text-lg text-neutral-400">
-            Vandenberg Special Products B.V. brought the first industrially
+            Our manufacturing partner brought the first industrially
             manufactured pre-rolled cone to market in 1994 — more than 30 years
             before &ldquo;pre-roll&rdquo; became a billion-dollar market.
           </p>
@@ -32,7 +32,7 @@ export default function AboutPage() {
           <p>
             In 1994, two brothers in Rotterdam saw something nobody else did:
             rolling a perfect cone by hand is a skill, but manufacturing one at
-            scale is engineering. They founded Vandenberg Special Products B.V.
+            scale is engineering. They founded the company that makes our cones
             and developed the first industrially manufactured pre-rolled cone —
             paper tubes perfectly shaped for filling, with an integrated filter
             tip and consistent geometry.
@@ -55,7 +55,7 @@ export default function AboutPage() {
             Over three decades, as cannabis legalization spread from the
             Netherlands to North America to the rest of Europe, the pre-rolled
             cone became the backbone of a multi-billion dollar industry. And at
-            its foundation was — and remains — the technology the Vandenberg
+            its foundation was — and remains — the technology the two
             brothers developed in Rotterdam in 1994.
           </p>
         </section>
@@ -65,10 +65,10 @@ export default function AboutPage() {
           <h2 className="mb-6 text-2xl font-bold">Timeline</h2>
           <div className="space-y-6 border-l-2 border-neutral-200 pl-6">
             {[
-              { year: "1994", event: "Vandenberg Special Products B.V. founded in Rotterdam. First industrially manufactured pre-rolled cone produced." },
+              { year: "1994", event: "Our manufacturing partner founded in Rotterdam. First industrially manufactured pre-rolled cone produced." },
               { year: "2000s", event: "Expansion across European coffeeshop markets. Netherlands, Germany, Spain become key markets." },
-              { year: "2010s", event: "North American cannabis legalization begins. Pre-roll category explodes. Vandenberg technology becomes the global standard." },
-              { year: "2017", event: "Custom Cones USA founded — 23 years after Vandenberg. US market catches up to European innovation." },
+              { year: "2010s", event: "North American cannabis legalization begins. Pre-roll category explodes. The Rotterdam technology becomes the global standard." },
+              { year: "2017", event: "Custom Cones USA founded — 23 years after our manufacturing partner. US market catches up to European innovation." },
               { year: "2024", event: "Germany legalizes cannabis. Largest EU market opens. European manufacturing advantage becomes decisive." },
               { year: "2025+", event: "custom-cones.com launches — bringing 30 years of manufacturing expertise directly to brands, producers, and retailers worldwide." },
             ].map((item) => (
@@ -89,7 +89,7 @@ export default function AboutPage() {
           <p className="text-neutral-700 leading-relaxed">
             30 years of manufacturing means 30 years of paper sourcing
             relationships, production optimization, and quality control
-            refinement. Every batch of Vandenberg cones benefits from three
+            refinement. Every batch of our cones benefits from three
             decades of cumulative knowledge — from paper weight calibration to
             filter adhesion testing to humidity-controlled storage. This is not
             something that can be replicated by a company founded in 2017 or
