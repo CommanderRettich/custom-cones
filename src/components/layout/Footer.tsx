@@ -41,6 +41,11 @@ const footerLinks = [
   },
 ];
 
+const legalLinks = [
+  { href: "/imprint", label: "Imprint" },
+  { href: "/privacy", label: "Privacy policy" },
+];
+
 export function Footer() {
   return (
     <footer className="bg-ink px-6 py-12 text-[#bbb]">
@@ -81,6 +86,15 @@ export function Footer() {
             </div>
           ))}
         </div>
+        <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 pt-6 text-xs">
+          {legalLinks.map((link) => (
+            <li key={link.href}>
+              <Link href={link.href} className="hover:text-brand">
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );
