@@ -91,7 +91,7 @@ export default function PrivacyPage() {
         </ul>
         <p>
           The two cookies are strictly necessary to provide the website you requested, so no consent is required
-          (Article 11.7a of the Dutch Telecommunications Act, Section 25(2) of the German TDDDG). The legal basis
+          (Section 25(2) of the German Telecommunications Digital Services Data Protection Act, TDDDG). The legal basis
           for any related processing is Article 6(1)(f) GDPR. You can delete cookies and local storage in your
           browser settings at any time; the age check will then appear again.
         </p>
@@ -157,16 +157,16 @@ export default function PrivacyPage() {
           the EU member state where you live or work. The authority responsible for us is:
         </p>
         <p>
-          Autoriteit Persoonsgegevens
+          Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW)
           <br />
-          Postbus 93374
+          Postfach 20 04 44
           <br />
-          2509 AJ Den Haag
+          40102 Düsseldorf
           <br />
-          The Netherlands
+          Germany
           <br />
-          <a href="https://autoriteitpersoonsgegevens.nl" className="underline hover:text-ink" rel="noopener noreferrer">
-            autoriteitpersoonsgegevens.nl
+          <a href="https://www.ldi.nrw.de" className="underline hover:text-ink" rel="noopener noreferrer">
+            www.ldi.nrw.de
           </a>
         </p>
       </LegalSection>

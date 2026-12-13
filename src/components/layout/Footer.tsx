@@ -54,7 +54,7 @@ export function Footer() {
           <div className="text-sm leading-relaxed">
             <p className="text-white"><Logo /></p>
             <p className="mt-2">
-              {company.legalName}, {company.city}, since {company.since}
+              {company.legalName}, {company.city}
             </p>
             <p className="mt-1">
               <ContactEmails />

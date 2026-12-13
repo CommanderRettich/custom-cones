@@ -1,20 +1,23 @@
 import { company } from "@/data/site";
 
 // Zentrale Firmendaten für Impressum und Datenschutz (MAX-7496).
-// Werte in eckigen Klammern sind Platzhalter: Falk liefert die Daten nach, Max setzt sie
-// nur hier ein. Die Seiten /imprint und /privacy lesen ausschließlich aus dieser Datei.
+// Betreiber ist vorerst die WeTrack GmbH (Freigabe Falk, 13.12.2026), Daten wie im
+// Impressum von cones.life. Die Seiten /imprint und /privacy lesen ausschließlich aus dieser Datei.
+// Werte in eckigen Klammern wären Platzhalter und werden auf den Seiten markiert.
 export const legal = {
   name: company.legalName,
-  legalForm: "besloten vennootschap (B.V.) under Dutch law",
-  street: "[STRASSE HAUSNUMMER]",
-  postalCode: "[POSTLEITZAHL]",
-  city: "[ORT]",
-  country: "The Netherlands",
-  representatives: "[VERTRETUNGSBERECHTIGTE]",
-  phone: "[TELEFON]",
-  email: "[E-MAIL]",
-  kvk: "[KVK-NUMMER]",
-  vat: "[BTW-NUMMER]",
+  legalForm: "Limited liability company (GmbH) under German law",
+  street: "Schmelztalstraße 2a",
+  postalCode: "53604",
+  city: "Bad Honnef",
+  country: "Germany",
+  managingDirector: "Falk Patrick Altenhöfer",
+  contentResponsible: "Falk Patrick Altenhöfer",
+  phone: "+49 1782469278",
+  email: "info@cannabis-arzt.de",
+  registerCourt: "Amtsgericht Stuttgart (Local Court of Stuttgart)",
+  registerNumber: "HRB 752298",
+  vatId: "VAT ID pending",
   privacyUpdated: "December 2026",
 } as const;
 

@@ -3,10 +3,9 @@
 export const TEST_MODE = true;
 
 export const company = {
-  legalName: "Vandenberg Special Products B.V.",
-  city: "Rotterdam",
-  country: "NL",
-  since: 1994,
+  legalName: "WeTrack GmbH",
+  city: "Bad Honnef",
+  country: "DE",
 };
 
 export const contactEmails = ["sales@mountainhigh.nl", "falk@mountainhigh.nl"] as const;

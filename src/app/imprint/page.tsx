@@ -13,7 +13,7 @@ export default function ImprintPage() {
   return (
     <LegalPage title="Imprint">
       <LegalSection title="Service provider">
-        <p>Information pursuant to Article 3:15d of the Dutch Civil Code and Section 5 of the German Digital Services Act (DDG).</p>
+        <p>Information pursuant to Section 5 of the German Digital Services Act (DDG).</p>
         <p>
           <strong className="text-ink">{legal.name}</strong>
           <br />
@@ -29,7 +29,7 @@ export default function ImprintPage() {
 
       <LegalSection title="Represented by">
         <p>
-          Managing director(s) (bestuurder): <LegalValue value={legal.representatives} />
+          Managing director (Geschäftsführer): <LegalValue value={legal.managingDirector} />
         </p>
       </LegalSection>
 
@@ -43,22 +43,34 @@ export default function ImprintPage() {
 
       <LegalSection title="Commercial register">
         <p>
-          Registered with the Netherlands Chamber of Commerce (Kamer van Koophandel)
+          Entered in the commercial register (Handelsregister)
           <br />
-          KvK number: <LegalValue value={legal.kvk} />
+          Register court: <LegalValue value={legal.registerCourt} />
+          <br />
+          Register number: <LegalValue value={legal.registerNumber} />
         </p>
       </LegalSection>
 
       <LegalSection title="VAT identification number">
         <p>
-          BTW-identificatienummer (VAT ID): <LegalValue value={legal.vat} />
+          VAT identification number pursuant to Section 27a of the German VAT Act (UStG):{" "}
+          <LegalValue value={legal.vatId} />
         </p>
       </LegalSection>
 
       <LegalSection title="Responsible for content">
         <p>
           Responsible for the editorial content of this website within the meaning of Section 18(2) of the German
-          Interstate Media Treaty (MStV): <LegalValue value={legal.representatives} />, address as above.
+          Interstate Media Treaty (MStV):
+        </p>
+        <p>
+          <LegalValue value={legal.contentResponsible} />
+          <br />
+          <LegalValue value={legal.street} />
+          <br />
+          <LegalValue value={legal.postalCode} /> <LegalValue value={legal.city} />
+          <br />
+          {legal.country}
         </p>
       </LegalSection>
 
