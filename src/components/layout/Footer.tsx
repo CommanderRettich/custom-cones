@@ -86,7 +86,8 @@ export function Footer() {
             </div>
           ))}
         </div>
-        <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 pt-6 text-xs">
+        <nav aria-label="Legal" className="mt-8 border-t border-white/10 pt-6">
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-xs">
           {legalLinks.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className="hover:text-brand">
@@ -95,6 +96,7 @@ export function Footer() {
             </li>
           ))}
         </ul>
+        </nav>
       </div>
     </footer>
   );

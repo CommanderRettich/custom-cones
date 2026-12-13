@@ -62,14 +62,17 @@ export default function PrivacyPage() {
         <p>
           Rolling papers and cones may only be offered to adults, and the minimum age differs by market (18 or 21).
           To show the right age check, our server reads the country that Vercel derives from your IP address. We
-          do not store the IP address or the country ourselves; we only keep the resulting region in a cookie. The
+          do not store the IP address or the country; only the resulting region is kept in a cookie on your device. The
           legal basis is our legitimate interest in complying with youth protection rules (Article 6(1)(f) GDPR)
           and our legal obligations (Article 6(1)(c) GDPR).
         </p>
       </LegalSection>
 
       <LegalSection title="4. Cookies and local storage">
-        <p>We only use technically necessary storage. We do not set advertising or analytics cookies.</p>
+        <p>
+          We do not set advertising or analytics cookies, and no analytics or tag manager service is active on this
+          website.
+        </p>
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <code className="text-ink">cc_region</code>: stores your sales region (&quot;us&quot; or rest of world)
@@ -80,13 +83,14 @@ export default function PrivacyPage() {
             not appear on every page. Deleted after 30 days.
           </li>
           <li>
-            Local storage entry <code className="text-ink">tracked:&lt;request reference&gt;</code>: set after you
-            submit a request, so the confirmation is only counted once. It stays in your browser until you clear
-            your browser data and is not sent to us.
+            Local storage entry <code className="text-ink">tracked:&lt;request reference&gt;</code>: set on the
+            confirmation page after you submit a request and records that this request was already counted, so a
+            reload does not count it twice. It is read only by your browser, is not sent to us or anyone else, and
+            stays until you clear your browser data.
           </li>
         </ul>
         <p>
-          This storage is strictly necessary to provide the website you requested, so no consent is required
+          The two cookies are strictly necessary to provide the website you requested, so no consent is required
           (Article 11.7a of the Dutch Telecommunications Act, Section 25(2) of the German TDDDG). The legal basis
           for any related processing is Article 6(1)(f) GDPR. You can delete cookies and local storage in your
           browser settings at any time; the age check will then appear again.
@@ -112,8 +116,7 @@ export default function PrivacyPage() {
           to our servers; we only receive its file name.
         </p>
         <p>
-          Your request is sent to our sales team by email. We do not share it with third parties for their own
-          purposes.
+          Your request is handled by our sales team. We do not share it with third parties for their own purposes.
         </p>
       </LegalSection>
 
@@ -144,7 +147,6 @@ export default function PrivacyPage() {
           ))}
         </ul>
         <p>
-          Where processing is based on your consent, you can withdraw it at any time with effect for the future.
           To exercise your rights, contact us at <LegalValue value={legal.email} />.
         </p>
       </LegalSection>
