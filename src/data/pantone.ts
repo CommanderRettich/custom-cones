@@ -1,0 +1,40 @@
+// 33 häufige Pantone-Farben (Coated) mit sRGB-Näherung für den Entwurf.
+// Für den Livebetrieb kommt laut Bauauftrag eine vollständige Tabelle dazu; die Designer
+// bestätigen jede Farbe vor dem Druck.
+export type PantoneColor = { name: string; hex: string };
+
+export const pantoneColors: PantoneColor[] = [
+  { name: "Black C", hex: "#2D2926" },
+  { name: "Cool Gray 11 C", hex: "#53565A" },
+  { name: "Cool Gray 7 C", hex: "#97999B" },
+  { name: "Cool Gray 3 C", hex: "#C8C9C7" },
+  { name: "Yellow C", hex: "#FEDD00" },
+  { name: "109 C", hex: "#FFD100" },
+  { name: "116 C", hex: "#FFCD00" },
+  { name: "123 C", hex: "#FFC72C" },
+  { name: "7406 C", hex: "#F1C400" },
+  { name: "151 C", hex: "#FF8200" },
+  { name: "021 C", hex: "#FE5000" },
+  { name: "032 C", hex: "#EF3340" },
+  { name: "485 C", hex: "#DA291C" },
+  { name: "186 C", hex: "#C8102E" },
+  { name: "200 C", hex: "#BA0C2F" },
+  { name: "219 C", hex: "#DA1884" },
+  { name: "Rhodamine Red C", hex: "#E10098" },
+  { name: "226 C", hex: "#D0006F" },
+  { name: "266 C", hex: "#753BBD" },
+  { name: "2685 C", hex: "#330072" },
+  { name: "072 C", hex: "#10069F" },
+  { name: "286 C", hex: "#0033A0" },
+  { name: "281 C", hex: "#00205B" },
+  { name: "300 C", hex: "#005EB8" },
+  { name: "Process Blue C", hex: "#0085CA" },
+  { name: "3125 C", hex: "#00AEC7" },
+  { name: "326 C", hex: "#00B2A9" },
+  { name: "375 C", hex: "#97D700" },
+  { name: "361 C", hex: "#43B02A" },
+  { name: "355 C", hex: "#009639" },
+  { name: "348 C", hex: "#00843D" },
+  { name: "3425 C", hex: "#006341" },
+  { name: "4625 C", hex: "#4F2C1D" },
+];

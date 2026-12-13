@@ -89,7 +89,7 @@ export default function SizeGuidePage() {
             you can decide with product in hand.
           </p>
           <Link href="/samples" className="mt-6 inline-block rounded-lg bg-neutral-900 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-neutral-800">
-            Order Sample Pack — &euro;6.99
+            Get your free sample pack
           </Link>
         </section>
 

@@ -16,18 +16,19 @@ export function productSchema({
   description,
   sku,
   url,
-  image,
   category,
   material,
+  priceEur,
   properties,
 }: {
   name: string;
   description: string;
-  sku: string;
+  sku?: string;
   url: string;
-  image: string;
   category: string;
   material: string;
+  /** Listenpreis pro Box; ohne belegten Preis kein Product-Schema anlegen */
+  priceEur: number;
   properties: { name: string; value: string }[];
 }) {
   return {
@@ -40,16 +41,14 @@ export function productSchema({
       name: "Vandenberg Cones",
       foundingDate: "1994",
     },
-    sku,
-    mpn: sku,
+    ...(sku ? { sku, mpn: sku } : {}),
     category,
     material,
     url,
-    image,
     offers: {
       "@type": "Offer",
+      price: priceEur.toFixed(2),
       priceCurrency: "EUR",
-      availability: "https://schema.org/InStock",
       seller: { "@type": "Organization", name: "custom-cones.com" },
       shippingDetails: {
         "@type": "OfferShippingDetails",
@@ -104,7 +103,7 @@ export function breadcrumbSchema(
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "custom-cones.com — Vandenberg Cones",
+  name: "custom-cones.com, Vandenberg Cones",
   url: "https://custom-cones.com",
   foundingDate: "1994",
   founder: {
